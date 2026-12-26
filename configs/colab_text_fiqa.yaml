@@ -1,0 +1,38 @@
+# EXPERIMENT B1, text retrieval (asymmetric): FiQA (57,638 documents, test questions) with six public text embedding models.
+# Step 1  python paper/extract_text.py -c configs/colab_text_fiqa.yaml --dataset fiqa --n_query 648
+# Step 2  for s in reduce gt geometry bench collect survey; do python -m ravi $s -c configs/colab_text_fiqa.yaml; done
+# Step 3  python paper/text_extra.py -c configs/colab_text_fiqa.yaml
+# Step 4  python paper/analyse_text.py runs/colab_text_fiqa/results FiQA
+name: colab_text_fiqa
+out_dir: runs/colab_text_fiqa
+seed: 0
+models:
+  - {name: sentence-transformers/all-MiniLM-L6-v2, family: minilm, paradigm: contrastive-pairs, dim: 384}
+  - {name: BAAI/bge-small-en-v1.5, family: bge, paradigm: contrastive-pairs, dim: 384}
+  - {name: intfloat/e5-small-v2, family: e5, paradigm: contrastive-pairs, dim: 384}
+  - {name: thenlper/gte-small, family: gte, paradigm: contrastive-pairs, dim: 384}
+  - {name: BAAI/bge-base-en-v1.5, family: bge, paradigm: contrastive-pairs, dim: 768}
+  - {name: sentence-transformers/all-mpnet-base-v2, family: mpnet, paradigm: contrastive-pairs, dim: 768}
+
+extract: {pretrained: true}
+dims: [256, 128, 64]
+reductions: [pca, head_rank, head_hub, head_koleo]
+reduction_dims: {head_rank: [256], head_hub: [256], head_koleo: [256]}
+fit_sample: 50000
+geometry: {sample: 20000, k: 20}
+head:
+  defaults: {steps: 3000, batch: 2048, eval_every: 1000, n_val: 2000}
+  variants:
+    head_rank: {}
+    head_hub: {lam_hub: 3.0}
+    head_koleo: {lam_koleo: 1.0}
+bench:
+  seeds: [0, 1]
+  n_latency_queries: 200
+  repeats: 1
+  hnsw:  {M: [16], efConstruction: 200, efSearch: [10, 16, 32, 64, 128, 256, 512, 1024]}
+  ivf:   {nlist: [256], nprobe: [1, 2, 4, 8, 16, 32, 64, 128, 256]}
+  ivfpq: null
+  recall_targets: [0.80, 0.90, 0.95]
+survey: {card_dim: 256, targets: [0.80, 0.90], heads: [head_rank, head_hub, head_koleo]}
+stats: {n_boot: 2000}

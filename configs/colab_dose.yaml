@@ -1,0 +1,72 @@
+# DOSE-RESPONSE (Experiment A). Reuses the native Food-101 embeddings of the colab_survey run (no image is re-embedded)
+# and trains the 256-dimensional heads at five weights per regularizer. head_koleo (1.0) and head_hub (3.0) are the
+# weights of the original study, so the new run contains the original points of the curve as well.
+# Before running, point emb_dir to the emb folder of the colab_survey run, for example /content/runs/colab_survey/emb.
+name: colab_dose
+out_dir: runs/colab_dose
+emb_dir: runs/colab_survey/emb
+seed: 0
+
+dataset:
+  name: food101
+  n_base: 75750
+  n_query: 2020
+  base:  {type: hf, path: ethz/food101, split: train,      cache_dir: /content/hf_cache}
+  query: {type: hf, path: ethz/food101, split: validation, per_class: 20, cache_dir: /content/hf_cache}
+
+models:
+  - {name: resnet50.a1_in1k, family: resnet, paradigm: supervised, dim: 2048}
+  - {name: convnext_base.fb_in22k_ft_in1k, family: convnext, paradigm: supervised-22k, dim: 1024}
+  - {name: vit_base_patch16_224.augreg_in21k_ft_in1k, family: vit-supervised, paradigm: supervised, dim: 768}
+  - {name: vit_base_patch16_clip_224.openai, family: clip, paradigm: image-text, dim: 512, keep_head: true}
+  - {name: vit_base_patch14_dinov2.lvd142m, family: dinov2, paradigm: self-distillation, dim: 768, img_size: 224}
+  - {name: vit_base_patch16_224.mae, family: mim, paradigm: masked-image-modeling, dim: 768}
+
+dims: [256]
+reductions: [pca, head_rank,
+             head_koleo_w0p1, head_koleo_w0p3, head_koleo, head_koleo_w3, head_koleo_w10,
+             head_hub_w0p3, head_hub_w1, head_hub, head_hub_w10, head_hub_w30]
+reduction_dims:
+  pca: [256]
+  head_rank: [256]
+  head_koleo_w0p1: [256]
+  head_koleo_w0p3: [256]
+  head_koleo: [256]
+  head_koleo_w3: [256]
+  head_koleo_w10: [256]
+  head_hub_w0p3: [256]
+  head_hub_w1: [256]
+  head_hub: [256]
+  head_hub_w10: [256]
+  head_hub_w30: [256]
+fit_sample: 50000
+geometry: {sample: 20000, k: 20}
+
+head:
+  defaults: {steps: 3000, batch: 2048, eval_every: 1000, n_val: 2000}
+  variants:
+    head_rank: {}
+    head_koleo_w0p1: {lam_koleo: 0.1}
+    head_koleo_w0p3: {lam_koleo: 0.3}
+    head_koleo: {lam_koleo: 1.0}          # the weight of the original study
+    head_koleo_w3: {lam_koleo: 3.0}
+    head_koleo_w10: {lam_koleo: 10.0}
+    head_hub_w0p3: {lam_hub: 0.3}
+    head_hub_w1: {lam_hub: 1.0}
+    head_hub: {lam_hub: 3.0}              # the weight of the original study
+    head_hub_w10: {lam_hub: 10.0}
+    head_hub_w30: {lam_hub: 30.0}
+
+bench:
+  seeds: [0, 1]
+  n_latency_queries: 200
+  repeats: 1
+  hnsw:  {M: [16], efConstruction: 200, efSearch: [10, 16, 32, 64, 128, 256, 512, 1024]}
+  ivf:   null
+  ivfpq: null
+  recall_targets: [0.80, 0.90, 0.95]
+
+survey: {card_dim: 256, targets: [0.80, 0.90],
+         heads: [head_rank, head_koleo_w0p1, head_koleo_w0p3, head_koleo, head_koleo_w3, head_koleo_w10,
+                 head_hub_w0p3, head_hub_w1, head_hub, head_hub_w10, head_hub_w30]}
+stats: {n_boot: 2000}
