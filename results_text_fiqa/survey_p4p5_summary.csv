@@ -1,0 +1,16 @@
+reduction,metric,n_backbones,mean_change,n_increase,n_decrease
+head_hub,hub_skew,6,-0.44755707292568675,0,6
+head_hub,qlid_median,6,0.6889926427140173,5,1
+head_hub,rc_q10,6,0.004083371807989715,1,5
+head_hub,reduction_recall@10,6,-0.02474279835390945,2,4
+head_hub,hnsw_ndis,6,20.36869855967085,5,1
+head_koleo,hub_skew,6,-0.01946832385340939,0,6
+head_koleo,qlid_median,6,0.9252511543207879,6,0
+head_koleo,rc_q10,6,-0.03156453987083482,0,6
+head_koleo,reduction_recall@10,6,0.0205504115226338,4,2
+head_koleo,hnsw_ndis,6,34.937757201646065,6,0
+pca,hub_skew,6,0.6120586142697352,6,0
+pca,qlid_median,6,-3.880166966044603,2,4
+pca,rc_q10,6,0.020865764881054183,4,2
+pca,reduction_recall@10,6,0.1553497942386832,6,0
+pca,hnsw_ndis,6,-340.72466563786,2,4

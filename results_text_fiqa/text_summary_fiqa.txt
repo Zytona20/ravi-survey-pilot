@@ -1,0 +1,26 @@
+== FiQA ==
+P1 (pca256): Spearman between median query LID and HNSW work over 6 encoders: 0.94, permutation p 0.017
+P1 (native): Spearman between median query LID and HNSW work over 6 encoders: 0.77, permutation p 0.103
+Fidelity (end-to-end recall@10 of exact search after PCA), per model:
+                m  rr10_pca256  rr10_pca128  rr10_pca64
+ all-MiniLM-L6-v2        0.868        0.742       0.545
+bge-small-en-v1.5        0.697        0.578       0.408
+      e5-small-v2        0.571        0.407       0.226
+        gte-small        0.773        0.628       0.462
+ bge-base-en-v1.5        0.690        0.548       0.370
+all-mpnet-base-v2        0.890        0.775       0.602
+P2 on text, work of natural queries divided by work of held-out documents at recall 0.9, per model:
+m
+all-MiniLM-L6-v2     1.00
+all-mpnet-base-v2    1.00
+bge-base-en-v1.5     0.95
+bge-small-en-v1.5    0.96
+e5-small-v2          1.02
+gte-small            1.03
+Shift ratio, natural queries: all-MiniLM-L6-v2 1.01, all-mpnet-base-v2 1.04, bge-base-en-v1.5 1.23, bge-small-en-v1.5 1.19, e5-small-v2 1.11, gte-small 1.01
+Shift ratio, held-out documents: all-MiniLM-L6-v2 1.00, all-mpnet-base-v2 1.00, bge-base-en-v1.5 1.00, bge-small-en-v1.5 1.00, e5-small-v2 1.00, gte-small 1.00
+Quality at a search budget (nDCG@10 of HNSW results, best admissible space; B in distance evaluations, M in bytes per vector):
+  B=300, M=512: {'bge-base-en-v1.5': None, 'bge-small-en-v1.5': None, 'e5-small-v2': None, 'all-MiniLM-L6-v2': None, 'all-mpnet-base-v2': None, 'gte-small': None}
+  B=300, M=4096: {'bge-base-en-v1.5': None, 'bge-small-en-v1.5': None, 'e5-small-v2': None, 'all-MiniLM-L6-v2': None, 'all-mpnet-base-v2': None, 'gte-small': None}
+  B=600, M=1024: {'bge-base-en-v1.5': 0.348, 'bge-small-en-v1.5': 0.348, 'e5-small-v2': 0.278, 'all-MiniLM-L6-v2': 0.353, 'all-mpnet-base-v2': 0.474, 'gte-small': 0.344}
+Ranking under exact native search: all-mpnet-base-v2 > bge-base-en-v1.5 > bge-small-en-v1.5 > gte-small > e5-small-v2 > all-MiniLM-L6-v2

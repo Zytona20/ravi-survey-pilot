@@ -1,0 +1,29 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Field} & \textbf{sentence-transformers/all-MiniLM-L6-v2} & \textbf{BAAI/bge-small-en-v1} & \textbf{intfloat/e5-small-v2} & \textbf{thenlper/gte-small} & \textbf{BAAI/bge-base-en-v1} & \textbf{sentence-transformers/all-mpnet-base-v2}\\
+\midrule
+Native dimension & 384 & 384 & 384 & 384 & 768 & 768\\
+Participation ratio (global ID) & 93.2 & 67.1 & 109.9 & 89.3 & 83.5 & 103.6\\
+TwoNN intrinsic dimension & 20.4 & 23.3 & 27.5 & 22.8 & 25.4 & 17.2\\
+LID, median (database) & 25.1 & 29.0 & 36.0 & 28.5 & 31.1 & 21.2\\
+LID, 90th percentile (database) & 42.2 & 46.5 & 59.7 & 47.5 & 50.0 & 36.1\\
+LID, median (queries) & 25.0 & 34.7 & 42.3 & 27.0 & 39.0 & 22.0\\
+Relative contrast of queries, $k=10$ & 1.357 & 1.302 & 1.242 & 1.350 & 1.257 & 1.363\\
+Hubness: skewness of $O_{10}$ & 1.83 & 2.77 & 4.82 & 27.94 & 3.09 & 1.69\\
+Share of antihubs & 0.021 & 0.064 & 0.064 & 0.036 & 0.070 & 0.019\\
+Mean cosine of random pairs & 0.082 & 0.593 & 0.796 & 0.762 & 0.549 & 0.066\\
+Share of largest eigenvalue & 0.046 & 0.074 & 0.048 & 0.057 & 0.068 & 0.044\\
+Relative $k$-means error & 0.731 & 0.706 & 0.783 & 0.730 & 0.730 & 0.721\\
+Cluster-size imbalance & 1.10 & 1.19 & 1.16 & 1.15 & 1.15 & 1.12\\
+Query--base shift ratio & 1.014 & 1.189 & 1.114 & 1.014 & 1.237 & 1.042\\
+End-to-end recall@10, PCA 256 & 0.868 & 0.697 & 0.571 & 0.773 & 0.690 & 0.890\\
+End-to-end recall@10, PCA 128 & 0.742 & 0.578 & 0.407 & 0.628 & 0.548 & 0.775\\
+End-to-end recall@10, PCA 64 & 0.545 & 0.408 & 0.226 & 0.462 & 0.370 & 0.602\\
+End-to-end recall@10, 8-bit SQ & 0.993 & 0.988 & 0.985 & 0.987 & 0.993 & 0.996\\
+End-to-end recall@10, 4-bit SQ & 0.909 & 0.843 & 0.766 & 0.818 & 0.903 & 0.934\\
+End-to-end recall@10, 1-bit & 0.542 & 0.470 & 0.360 & 0.515 & 0.525 & 0.686\\
+HNSW distance evaluations at recall@10 $=0.9$ & 439 & 633 & 1,261 & 683 & 620 & 403\\
+IVF distance evaluations at recall@10 $=0.9$ & 4,077 & 4,145 & 15,025 & 4,196 & 3,972 & 2,132\\
+Class precision@10 (exact search) & -- & -- & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or these measurements, please cite the survey."
+title: "Representation-Aware Vector Search: pilot study code and measurements"
+version: 1.0.0
+date-released: 2026-10-28
+license: MIT
+repository-code: "https://github.com/Zytona20/ravi-survey-pilot"
+authors:
+  - family-names: "Banwawi"
+    given-names: "Zainab Muhi Faris"
+    orcid: "https://orcid.org/0009-0006-8694-5911"
+  - family-names: "[XIAOFENG DING]"
+    given-names: "[XIAOFENG DING]"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+preferred-citation:
+  type: article
+  title: "Representation-Aware Vector Search: A Survey of How Deep Embedding Geometry Shapes Approximate Nearest Neighbor Indexing"
+  journal: "ACM Computing Surveys"
+  year: 2026
+  authors:
+    - family-names: "Banwawi"
+      given-names: "Zainab Muhi Faris"
+    - family-names: "[XIAOFENG DING]"
+      given-names: "[XIAOFENG DING]"

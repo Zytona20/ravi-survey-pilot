@@ -1,0 +1,19 @@
+\begin{table}[!ht]
+\caption{Geometry Cards of Six Text Embedding Models on FiQA}
+\label{tab:text-fiqa}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Dim.} & \textbf{Query LID} & \textbf{Query RC$_{10}$} & \textbf{Skew $O_{10}$} & \textbf{Mean cos.} & \textbf{Shift} & \textbf{Fid. PCA256} & \textbf{Fid. PCA64} & \textbf{HNSW work} & \textbf{nDCG@10}\\
+\midrule
+all-MiniLM-L6-v2 & 384 & 25.0 & 1.36 & 1.83 & 0.08 & 1.01 & 0.87 & 0.54 & 439 & 0.369\\
+bge-small-en-v1.5 & 384 & 34.7 & 1.30 & 2.77 & 0.59 & 1.19 & 0.70 & 0.41 & 633 & 0.390\\
+e5-small-v2 & 384 & 42.3 & 1.24 & 4.82 & 0.80 & 1.11 & 0.57 & 0.23 & 1,261 & 0.372\\
+gte-small & 384 & 27.0 & 1.35 & 27.94 & 0.76 & 1.01 & 0.77 & 0.46 & 683 & 0.383\\
+bge-base-en-v1.5 & 768 & 39.0 & 1.26 & 3.09 & 0.55 & 1.24 & 0.69 & 0.37 & 620 & 0.401\\
+all-mpnet-base-v2 & 768 & 22.0 & 1.36 & 1.69 & 0.07 & 1.04 & 0.89 & 0.60 & 403 & 0.492\\
+\bottomrule
+\end{tabular}
+\tablenote{Same estimators as Table~\ref{tab:pilot-cards}. Fid.\ is the end-to-end recall@10 of exact search after PCA. HNSW work is the number of distance evaluations per query at index recall@10 $=0.9$. nDCG@10 is for exact search in the native space.}
+\end{table}
